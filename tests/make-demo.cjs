@@ -1,0 +1,4 @@
+'use strict';
+const fs=require('node:fs/promises'),S=require('../snapshot.js');
+const payload=S.project({roles:[{id:'r',name:'Fictional Role A'},{id:'r2',name:'Fictional Role B'}],positions:[{id:'c',roleId:'r',requisition:'R-TEST-001'},{id:'c2',roleId:'r2',requisition:'R-TEST-002'},{id:'archive',roleId:'r',archivedAt:'2025-01-01',requisition:'SECRET archived'}],candidates:[{name:'Synthetic Applicant',positionId:'c',dq:'active',finalOutcome:'none',stageIndex:0,workflow:[{title:'Fictional screening',color:'#246BA9',tasks:[{label:'Review eligibility',done:true},{label:'Schedule appointment'}]},{title:'Fictional interview',color:'#8350A6',tasks:[{label:'Review interview'}]}]},{name:'SECRET archived applicant',positionId:'archive',workflow:[]}]},{includeNames:true});
+S.encrypt(payload,'Fictional snapshot passphrase 2468').then(s=>fs.writeFile(process.argv[2]||'demo.hfsnapshot',s)).catch(e=>{console.error(e);process.exitCode=1;});

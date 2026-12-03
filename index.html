@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-version="0.1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#500000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>HireFlow Viewer 0.1</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./snapshot.js"></script>
+<script defer src="./viewer.js"></script>
+</head>
+<body>
+<header class="top"><div class="brandmark" aria-hidden="true">✦</div><div class="brand"><h1>HireFlow <span>Viewer</span></h1><div class="sub">SUPERVISORY VIEW · 0.1</div></div><span class="pill">Read only</span></header>
+<main>
+<section class="connection" aria-label="Viewer readiness"><span class="dot" id="offlineDot"></span><span id="offlineStatus">Checking offline readiness…</span></section>
+<section id="importPanel" class="card">
+<div class="overline">SNAPSHOT IMPORT</div><h2>Open a hiring snapshot</h2>
+<p>Choose an encrypted <code>.hfsnapshot</code> exported from HireFlow Desktop 1.9.4 or later. All decryption takes place on this device.</p>
+<label for="snapshotFile">Snapshot file</label>
+<input id="snapshotFile" type="file" accept=".hfsnapshot,application/octet-stream,application/json">
+<label for="snapshotPassword">Snapshot passphrase</label>
+<input id="snapshotPassword" type="password" autocomplete="off" minlength="14" maxlength="128" placeholder="Enter the snapshot passphrase">
+<button id="unlockBtn" class="primary" type="button" disabled>Unlock snapshot</button>
+<p id="importError" class="notice" role="alert" hidden></p>
+<p class="fine">No account credentials are needed. The viewer does not upload files, and decrypted data is not saved to browser storage. Reopen the encrypted file after a full restart.</p>
+</section>
+<section id="workspace" hidden>
+<div class="snapshot-bar"><div><div class="overline">SNAPSHOT AS OF</div><strong id="generatedAt"></strong><div class="fine" id="freshness"></div><div id="nameMode" class="fine"></div></div><button id="lockBtn" class="ghost" type="button">Lock</button></div>
+<nav class="tabs" aria-label="Viewer navigation"><button id="cyclesTab" type="button" aria-pressed="true">Hiring cycles</button><button id="applicantsTab" type="button" aria-pressed="false">Applicants</button></nav>
+<div class="stats" id="stats"></div>
+<section id="cyclesView"><h2>Active requisitions</h2><div id="cyclesList" class="stack"></div></section>
+<section id="applicantsView" hidden>
+<div class="heading"><div><button id="backCycles" class="ghost" type="button">‹ Hiring cycles</button><h2 id="cycleTitle">All applicants</h2></div></div>
+<label for="search">Search applicants</label><input id="search" type="search" placeholder="Name, requisition or stage">
+<label for="statusFilter">Status</label><select id="statusFilter"><option value="all">All statuses</option><option value="active">In process</option><option value="complete">Workflow complete</option><option value="hired">Hired</option><option value="notselected">Not selected</option><option value="withdrawn">Withdrawn</option><option value="disqualified">Disqualified</option><option value="other">Other disposition</option></select>
+<div id="applicantsList" class="stack"></div>
+</section>
+<section id="detailView" hidden>
+<button id="backApplicants" class="ghost" type="button">‹ Applicants</button><div id="applicantDetail"></div>
+</section>
+</section>
+<footer><span>HireFlow Viewer 0.1</span><span>Local processing · No write-back</span></footer>
+</main>
+<noscript>JavaScript is required for local snapshot decryption and display.</noscript>
+</body>
+</html>
